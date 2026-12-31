@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My star chart</title>
+<meta name="claude:search" content="A free birth chart maker for kids and teens. You put in a birthday, birth time and city, and cartoon planets fly into place on a zodiac wheel with sun, moon and rising signs, houses and elements, then you get a printable PDF with a coloring page. Bright sky blue, yellow and pink with smiling planet and zodiac characters. Also known as a natal chart calculator.">
+<meta name="description" content="A free star chart maker for kids. See your Sun, Moon and rising signs, your planets and your houses, then print a PDF you can color in. Nothing you type is saved or sent anywhere.">
+<link rel="canonical" href="https://allegragrant.com/stars/">
+<meta property="og:title" content="Let’s draw your star chart!"><meta property="og:description" content="Free, no sign-up, and nothing you type is saved."><meta property="og:url" content="https://allegragrant.com/stars/"><meta property="og:image" content="https://allegragrant.com/stars/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.500' fill='%23ffd43b' stroke='%231a1550' stroke-width='3'/%3E%3Ccircle cx='11' cy='14' r='2.200' fill='%231a1550'/%3E%3Ccircle cx='21' cy='14' r='2.200' fill='%231a1550'/%3E%3Cpath d='M10 19q6 7 12 0' fill='none' stroke='%231a1550' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><!--/CSP-->
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:Lilita;src:url(fonts/lilita.woff2);font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nu400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nu800.woff2);font-weight:700 900;font-display:swap}
+@font-face{font-family:Glyphs;src:url(fonts/glyphs.woff2)}
+:root{color-scheme:light;--ink:#1a1550;--night:#2a1f8f;--sky:#58d0ff;--sun:#ffd43b;--pink:#ff8cc6;--fire:#ff7a63;--earth:#5fd67a;--air:#ffd43b;--water:#6aa8ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.5 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lilita,"Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,60px)}h2{font-size:clamp(31px,4.2vw,46px)}h3{font-size:24px}p{margin:0}
+.band{padding:clamp(34px,4.5vw,60px) max(16px,calc((100vw - 1140px)/2))}
+.g{font-family:Glyphs}
+button{font:400 22px/1.1 Lilita,"Arial Rounded MT Bold",sans-serif;min-height:56px;padding:12px 26px;border:3px solid var(--ink);border-radius:18px;background:var(--sun);color:var(--ink);box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s}
+button:hover{background:#ffe27a}button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+button.quiet{background:#fff}button.quiet:hover{background:#e6f7ff}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 9px var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,52px);align-items:center;padding-top:clamp(20px,3vw,36px);padding-bottom:20px}
+.top>div:first-child>p{margin:12px 0 18px;max-width:42ch}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend,label.l{display:block;font:400 21px/1.2 Lilita,"Arial Rounded MT Bold",sans-serif;padding:0;margin-bottom:7px}
+.row{display:flex;gap:9px}.row>*{flex:1}.row>.w{flex:1.7}
+input[type=text],select{width:100%;height:54px;font:700 18px Nunito,"Trebuchet MS",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:0 13px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:8px 8px;background-position:right 19px top 21px,right 11px top 21px;background-repeat:no-repeat;padding-right:28px}
+input:focus,select:focus{background-color:#fffbe0}
+::placeholder{color:#5d5987;opacity:1;font-weight:400}
+.check{display:flex;gap:11px;align-items:center;min-height:48px;font-weight:700}
+.check input{appearance:none;width:28px;height:28px;flex:none;margin:0;border:3px solid var(--ink);border-radius:9px;background:#fff}
+.check input:checked{background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l5 5 9-12' fill='none' stroke='%231a1550' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.combo{position:relative}
+#places{position:absolute;z-index:5;left:0;right:0;top:60px;margin:0;padding:6px;list-style:none;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 7px 0 var(--ink);max-height:290px;overflow:auto}
+#places li{padding:11px 12px;border-radius:12px;cursor:pointer;font-weight:700}#places li span{font-weight:400}
+#places li[aria-selected=true]{background:var(--sun)}
+.hint{font-size:16px;margin-top:6px}
+#err{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;margin:0 0 14px}
+#wheel{display:block;width:100%;max-width:590px;margin:auto;overflow:visible}
+#wheel [data-i]{cursor:pointer}
+#wheel .bob{animation:bob 3.2s ease-in-out infinite alternate}
+#wheel .pop{animation:pop .5s ease-out}
+#wheel .fly{animation:fly 1s ease-out both}
+@keyframes bob{from{transform:translateY(-2.5px)}to{transform:translateY(2.500px)}}
+@keyframes pop{40%{transform:scale(1.35)}}
+@keyframes fly{from{transform:translate(0,0) scale(.3)}70%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+#cap{text-align:center;font-weight:700;margin:10px auto 0;max-width:46ch;min-height:3em}
+.go2{text-align:center;margin-top:4px}
+#hills{display:block;width:100%;height:clamp(50px,8vw,110px);margin-bottom:-1px}
+.promise{background:#fff;padding-top:8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.promise svg{width:clamp(84px,13vw,150px)}
+.promise h2{font-size:clamp(33px,5vw,56px);margin-bottom:8px}.promise p{max-width:66ch;font-size:19px}
+.res{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center;background:var(--sun)}
+.res p{margin-top:8px;max-width:56ch}.btns{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:6px}
+.res button:not(.quiet){background:var(--pink)}.res button:not(.quiet):hover{background:#ffb0d8}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.three article{background:var(--c);padding:clamp(24px,3vw,40px) clamp(18px,2.6vw,38px) 40px}
+.three article+article{border-left:4px solid var(--ink)}.three{border-block:4px solid var(--ink)}
+.three b{display:block;font-size:19px}.three svg{display:block;width:min(100%,210px);height:auto;margin:10px auto 6px}
+.three h3{font-size:clamp(34px,4vw,50px);margin:0 0 8px;display:flex;align-items:center;gap:10px}.three h3 .g{font-size:.95em;line-height:1}
+.three .note{border-top:3px solid var(--ink);margin-top:14px;padding-top:12px;font-weight:700}
+.mixb{background:#fff}
+.mix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:22px 0 18px}
+.mix div div{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mix svg{width:40px;height:40px}
+.lead{max-width:64ch;margin-top:10px;font-size:19px}
+.list{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
+.list li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center}
+.list b{font:400 24px/1.15 Lilita,"Arial Rounded MT Bold",sans-serif}
+.list svg{width:92px;height:92px;display:block}
+.night{background:var(--night);color:#fff}
+.pinkb{background:var(--pink)}
+.pinkb .list{gap:18px 44px}.pinkb .list li{grid-template-columns:62px minmax(0,1fr)}
+.num{width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:var(--c);font:400 26px/52px Lilita,"Arial Rounded MT Bold",sans-serif;text-align:center}
+.who{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-weight:700}.pinkb .who svg{width:32px;height:32px}
+.adults{background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px 56px;font-size:17px}
+.adults ul{margin:0;padding-left:1.1em}.adults li{margin-bottom:10px}
+footer{background:#fff;font-size:15px;padding-top:0!important}
+@media(max-width:820px){.top,.three{grid-template-columns:minmax(0,1fr)}#wheel{max-width:460px}.three article{padding-inline:16px}.three article+article{border-left:0;border-top:4px solid var(--ink)}}
+@media(max-width:760px){.list,.adults{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.mix{grid-template-columns:repeat(2,minmax(0,1fr))}.promise{grid-template-columns:minmax(0,1fr)}.btns,.btns button{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fly{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="band top">
+  <div>
+    <h1>Let’s draw your star chart!</h1>
+    <p>Tell me when and where you were born, and I’ll show you where the Sun, Moon and planets were at that moment.</p>
+    <form id="f" autocomplete="off" novalidate>
+      <fieldset><legend>Your birthday</legend><div class="row">
+        <select id="mo" class="w" aria-label="Month" autocomplete="off"><option value="">Month</option></select>
+        <input id="d" type="text" inputmode="numeric" maxlength="2" placeholder="Day" aria-label="Day" autocomplete="off">
+        <input id="y" type="text" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="Year" autocomplete="off"></div></fieldset>
+      <fieldset><legend>What time you were born</legend><div class="row" id="time">
+        <select id="h" aria-label="Hour" autocomplete="off"><option value="">Hour</option></select>
+        <input id="mi" type="text" inputmode="numeric" maxlength="2" placeholder="Min" aria-label="Minutes" autocomplete="off">
+        <select id="ap" aria-label="AM or PM" autocomplete="off"><option value="0">AM</option><option value="12">PM</option></select></div>
+        <label class="check"><input id="no" type="checkbox" autocomplete="off">I don’t know my birth time</label>
+        <p class="hint" id="nohint">Check your birth certificate or baby book, or ask a grown-up.</p></fieldset>
+      <fieldset><label class="l" for="c">The city where you were born</label><div class="combo">
+        <input id="c" type="text" placeholder="Start typing a city" role="combobox" aria-expanded="false" aria-controls="places" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+        <ul id="places" role="listbox" aria-label="Cities" hidden></ul></div>
+        <p class="hint">Tiny town not listed? Pick the closest bigger one.</p></fieldset>
+      <p id="err" role="alert" hidden></p>
+      <button id="go">Show me my chart!</button>
+    </form>
+  </div>
+  <div><svg id="wheel" viewBox="-24 -2 628 604" role="img" aria-labelledby="cap"></svg><p id="cap" aria-live="polite"></p><p class="go2"><button id="more" type="button" hidden>See what it means</button></p></div>
+</section>
+<svg id="hills" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V62Q50 14 120 44Q180 -8 270 34Q340 2 400 46Q470 20 530 58Q600 6 690 40Q760 -6 850 36Q910 14 960 50Q1040 8 1110 44Q1160 26 1200 52V110Z" fill="#fff"/></svg>
+<section class="band promise">
+  <svg viewBox="0 0 100 112" aria-hidden="true"><path d="M27 52V32a23 23 0 0 1 46 0v20" fill="none" stroke="#1a1550" stroke-width="19"/><path d="M27 52V32a23 23 0 0 1 46 0v20" fill="none" stroke="#ffd43b" stroke-width="10"/><rect x="7" y="46" width="86" height="62" rx="18" fill="#ff8cc6" stroke="#1a1550" stroke-width="5"/><circle cx="34" cy="70" r="6" fill="#1a1550"/><circle cx="66" cy="70" r="6" fill="#1a1550"/><circle cx="36" cy="68" r="2" fill="#fff"/><circle cx="68" cy="68" r="2" fill="#fff"/><path d="M37 83q13 14 26 0" fill="none" stroke="#1a1550" stroke-width="5" stroke-linecap="round"/><ellipse cx="22" cy="81" rx="6" ry="4" fill="#ff5fa8"/><ellipse cx="78" cy="81" rx="6" ry="4" fill="#ff5fa8"/></svg>
+  <div><h2>We don’t save anything. Ever.</h2>
+  <p>Your birthday, birth time and city never leave this device. The math happens right here on your screen, and it all disappears when you close the page. No name, no email, no sign-up.</p></div>
+</section>
+<div id="out" hidden tabindex="-1" style="outline:0;box-shadow:none">
+  <section class="band res"><div><h2 id="head">Here’s your sky!</h2><p id="sub"></p></div>
+    <div class="btns"><button class="pdf" type="button">Get my PDF</button><button class="quiet" id="clear" type="button">Erase and start over</button></div></section>
+  <section class="three" id="three" aria-label="Your big three"></section>
+  <section class="band mixb"><h2>Your element mix</h2><div class="mix" id="mix"></div><p class="lead" id="mixsay"></p></section>
+  <section class="band night"><h2>Meet your planets</h2><p class="lead">Each planet is in charge of a different part of life. The sign it’s in shows how you do that part.</p><ul class="list" id="planets"></ul></section>
+  <section class="band pinkb"><h2>Your houses</h2><p class="lead" id="housesay"></p><ul class="list" id="houses"></ul></section>
+  <section class="band res"><div><h2>Take it with you</h2><p>Your PDF has your wheel, your signs, your planets and your houses, plus a page to color in. We leave your birthday off it, with blank lines so you can write it in yourself.</p></div>
+    <div class="btns"><button class="pdf" type="button">Get my PDF</button></div><p id="pdfmsg" role="status" style="flex-basis:100%;margin:0;font-weight:700"></p></section>
+</div>
+<section class="band adults"><h2>For parents and other grown-ups</h2>
+<ul>
+<li><strong>Nothing your child types is sent to us or to anyone else.</strong> There’s no form to submit and no database behind this page.</li>
+<li><strong>You can check that yourself.</strong> Load the page, turn off your Wi-Fi, then make a chart. It still works, PDF included.</li>
+<li><strong>There are no cookies, ads, tracking, accounts or email lists here.</strong> Like any website, the company that hosts the page can see that a device visited it. It can’t see what was typed.</li>
+<li><strong>On a shared computer,</strong> press “Erase and start over” or close the page when you’re done. A PDF you download stays on that computer until you delete it.</li>
+<li><strong>Astrology is for fun and for thinking about yourself.</strong> It isn’t science, and it can’t predict what will happen.</li>
+</ul></section>
+<footer class="band">Made to go with books by Allegra Grant. © 2027 GO Publishing LLC. City list from GeoNames (CC BY 4.0). Planet positions by Astronomy Engine. This page uses the tropical zodiac and whole sign houses, so house numbers may differ on other sites.</footer>
+</main>
+<script src="words.js"></script><script src="cities.js"></script><script src="astronomy.js"></script><script src="math.js"></script><script src="art.js"></script><script src="jspdf.js"></script><script src="pdf-fonts.js"></script><script src="pdf.js"></script><script src="app.js"></script>
+</body>
+</html>
